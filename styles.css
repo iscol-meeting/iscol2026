@@ -169,19 +169,6 @@ main > section:nth-of-type(even) { background: #f5f7fa; }
   gap: 24px;
 }
 
-.hebrew-u-logo {
-  max-width: 90px;
-}
-
-.inline-logo {
-  display: inline-block;
-  vertical-align: middle;
-  height: 56px;
-  width: auto;
-  max-width: none;
-  margin-left: 8px;
-}
-
 .hero-title-logo {
   max-width: min(480px, 100%);
   max-height: 300px;

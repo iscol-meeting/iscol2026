@@ -751,14 +751,10 @@ i.fab {
 
 /* HUJI logos are wide wordmarks, so they need a larger max-width
    before the max-height cap can take effect */
-.sponsor-huji .sponsor-logo img {
-  max-width: min(320px, 100%);
-  max-height: 100px;
-}
-
-.sponsor-huji-cs .sponsor-logo img {
-  max-width: min(300px, 100%);
-  max-height: 100px;
+.sponsors-top .sponsor-huji .sponsor-logo img,
+.sponsors-top .sponsor-huji-cs .sponsor-logo img {
+  max-width: min(420px, 100%);
+  max-height: 140px;
 }
 
 /* Wix wordmark is very bold and tightly cropped; keep it visually in line */

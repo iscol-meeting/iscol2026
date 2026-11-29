@@ -191,6 +191,40 @@ main > section:nth-of-type(even) { background: #f5f7fa; }
   display: block;
 }
 
+/* Host institution logos under the main ISCOL logo */
+.hero-host-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  margin: 4px 0 20px;
+}
+
+.hero-host-logos img {
+  height: 80px;
+  width: auto;
+  max-width: 100%;
+  /* huji-logo.png has a white background; blend it into the gradient */
+  mix-blend-mode: multiply;
+}
+
+/* Same logos at the top of the Program page, aligned with the heading */
+.program-host-logos {
+  justify-content: flex-start;
+  margin: 0 0 20px;
+}
+
+.program-host-logos img {
+  height: 64px;
+}
+
+@media (max-width: 600px) {
+  .hero-host-logos img {
+    height: 56px;
+  }
+}
+
 .subtitle {
   margin: 0 0 16px 0;
   color: #4b5563;

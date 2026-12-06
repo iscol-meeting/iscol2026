@@ -1408,3 +1408,12 @@ i.fab {
   padding: 24px 8px;
   text-align: center;
 }
+
+.closed-notice {
+  background: rgba(230, 57, 70, 0.08);
+  border: 1px solid rgba(230, 57, 70, 0.3);
+  border-left: 4px solid #e63946;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 0 0 18px;
+}

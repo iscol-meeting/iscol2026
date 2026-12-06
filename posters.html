@@ -121,7 +121,7 @@
 
           <h1>Posters</h1>
           <p class="subtitle">December 23rd, 2026 • <a href="https://experience.arcgis.com/experience/10504f10215441c4866e47d03a962e02#data_s=id%3AdataSource_3-Buildings_new_7326%3A41" target="_blank" rel="noopener">The Mexico Hall</a>, Mount Scopus campus, Hebrew University of Jerusalem</p>
-          <p class="posters-note">The number in the tag on the left (e.g., <span class="poster-num">#1</span>) refers to the <strong>poster board number</strong> assigned to each paper; <code>OpenReview #...</code> on the right is the OpenReview submission number.</p>
+          <p class="posters-note">The number in the tag on the left (e.g., <span class="poster-num">#1</span>) refers to the <strong>poster board number</strong> assigned to each paper.</p>
 
           <div class="poster-controls">
             <input
@@ -131,10 +131,6 @@
               placeholder="Search posters by title, author, or board #..."
               aria-label="Search posters"
             />
-            <label class="organizer-toggle">
-              <input id="toggleTopics" type="checkbox" />
-              <span>Show topic clusters (organizer view)</span>
-            </label>
           </div>
           <p id="filterStatus" class="poster-filter-status" aria-live="polite"></p>
 
@@ -230,7 +226,6 @@
       };
 
       const searchInput = document.getElementById("posterSearch");
-      const toggleTopics = document.getElementById("toggleTopics");
       const filterStatus = document.getElementById("filterStatus");
       const backToTop = document.getElementById("backToTop");
 
@@ -244,7 +239,6 @@
 
       function render() {
         const q = searchInput.value.trim().toLowerCase();
-        const showTopics = toggleTopics.checked;
         let total = 0;
         const counts = {};
 
@@ -252,7 +246,7 @@
           const listEl = document.getElementById("list" + s);
           const filtered = POSTERS[s].filter(([num, title, authors, isCfc, topic, subNum]) => {
             if (!q) return true;
-            const hay = `#${num} ${num} s${s}-${num} openreview #${subNum} sub #${subNum} ${subNum} ${title} ${authors} ${topic}`.toLowerCase();
+            const hay = `#${num} ${num} s${s}-${num} ${title} ${authors} ${topic}`.toLowerCase();
             return hay.includes(q);
           });
 
@@ -264,18 +258,12 @@
             return;
           }
 
-          let prevTopic = null;
           let html = "";
-          for (const [num, title, authors, isCfc, topic, subNum] of filtered) {
-            if (showTopics && topic !== prevTopic) {
-              html += `<div class="topic-divider">${escapeHtml(topic)}</div>`;
-              prevTopic = topic;
-            }
+          for (const [num, title, authors] of filtered) {
             html += `
               <div class="poster-item">
                 <div class="poster-meta-row">
                   <span class="poster-num">#${num}</span>
-                  <span class="poster-sub-num">OpenReview #${subNum}</span>
                 </div>
                 <div class="poster-title">${escapeHtml(title)}</div>
                 <div class="poster-authors">${escapeHtml(authors)}</div>
@@ -310,7 +298,6 @@
       });
 
       searchInput.addEventListener("input", render);
-      toggleTopics.addEventListener("change", render);
 
       render();
     </script>

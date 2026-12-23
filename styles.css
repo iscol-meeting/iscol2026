@@ -1411,6 +1411,13 @@ i.fab {
   letter-spacing: 0.02em;
 }
 
+.poster-session {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 
 
 
